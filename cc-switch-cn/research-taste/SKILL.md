@@ -1,1 +1,0 @@
-../../skills-CN/research-taste.md

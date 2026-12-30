@@ -1,1 +1,0 @@
-../../skills-CN/paper-compression.md

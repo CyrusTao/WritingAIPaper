@@ -1,1 +1,0 @@
-../../skills-CN/claim-evidence-check.md

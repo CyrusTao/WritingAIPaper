@@ -1,53 +1,64 @@
-# 用 CC Switch 安装和更新 WritingAIPaper 中文技能
+# WritingAIPaper 中文技能
 
-这个 Fork 让 CC Switch 能单独安装、更新 [WritingAIPaper 的中文技能](../skills-CN/)。例如，只想做论文预审时，可以单独安装 [ai-paper-review](../skills-CN/ai-paper-review.md)，也可以按需增加 [novelty-check](../skills-CN/novelty-check.md) 和 [experiment-audit](../skills-CN/experiment-audit.md)。
+在 CC Switch 里安装一次 **`writing-ai-paper`**，就能使用从论文精读、选题、实验到审稿回复的全部中文模块。整套技能共用一个启用开关和一个更新入口。每次执行任务时，助手按需读取相关指南。
 
-**平时只需两步。** 在 GitHub 同步 Fork，然后到 CC Switch 更新已安装的技能。只要上游沿用原来的文件名和目录，就不用运行 Python，也不用重新打包 ZIP。
-
-| 遇到的情况 | 要做什么 |
+| 想做什么 | 操作 |
 | --- | --- |
-| 第一次使用，或换了一台电脑 | 在 CC Switch 添加 `CyrusTao/WritingAIPaper`，分支选 `main` |
-| 作者修改了已有中文技能 | 在 GitHub 点 `Sync fork → Update branch`，然后在 CC Switch 检查更新 |
-| 作者新增中文技能 | 同步 Fork，在本地拉取最新提交，运行脚本，提交并推送新增链接，再刷新仓库 |
-| 作者改名或删除了技能 | 用 `--check` 找出失效的目录，核对后手动处理 |
-| 作者只改了手册、README 或英文版 | 中文技能内容没变，通常不会显示可更新 |
+| 安装或换电脑 | 添加 `CyrusTao/WritingAIPaper` 的 `main` 分支，安装 `writing-ai-paper` |
+| 只用某个模块 | 在对话里说「用 WritingAIPaper 的 novelty-check 核查这项贡献的创新性」 |
+| 查看全部模块 | 打开[模块索引](writing-ai-paper/SKILL.md)，或让助手列出已安装版的模块 |
+| 同步作者的修改和新增模块 | GitHub 同步 Fork，再到 CC Switch 更新 `writing-ai-paper` |
 
-## 为什么要保留这个目录
+## 首次安装和旧版迁移
 
-[上游仓库](https://github.com/hzwer/WritingAIPaper)将每个技能存成一个 Markdown 文件。CC Switch 扫描技能时查找名为 `SKILL.md` 的入口。直接添加上游仓库时，即使添加成功，也可能找不到任何可安装技能。
+1. 打开 CC Switch 的「Skills → ⋯ → 仓库管理」，添加 `CyrusTao/WritingAIPaper`，分支选 `main`。已添加过的仓库可以直接刷新。
+2. 到「添加 Skill → 仓库」中点击「刷新仓库」，按来源筛选本 Fork，搜索并安装 `writing-ai-paper`。根据需要为 Claude Code、Codex 等应用启用。
+3. 打开新会话，试试「用 WritingAIPaper 列出可用模块，告诉我审查实验数字和评估论文贡献各用哪个」。对应模块应为 `experiment-audit` 和 `ai-paper-review`。
 
-本 Fork 保留上游目录，用 Git 相对符号链接给每个中文技能提供独立入口。以论文预审为例，下面的路径都从仓库根目录开始。
+**从旧版迁移时**，新入口会单独安装，之前装过的独立技能不会自动合并。先确认新版可用，再到「已安装」按来源筛选本 Fork，停用不再需要的旧项。卸载前备份个人改动。其他仓库里的同名技能可以保留，例如独立的引用核查工具。
+
+如果列表仍显示十几项，先看当前页面。「仓库」展示远端可安装项，请检查 [GitHub 上的 main 分支](https://github.com/CyrusTao/WritingAIPaper/tree/main/cc-switch-cn) 是否已包含 `writing-ai-paper/`，再刷新仓库。「已安装」展示本机已有项目，旧版单项需要自行停用或卸载。
+
+## 怎样指定任务
+
+可以描述目标，也可以直接点名模块。以下是三种常见的调用方式。
+
+- **独立预审**　用 WritingAIPaper 的 ai-paper-review 评阅这篇论文，重点判断贡献是否成立。只给评审意见，保留原稿。
+- **证据核查**　用 WritingAIPaper 检查表 3 能否支持摘要里的结论。请指出每处证据的位置，并标出仍需补充的材料。
+- **组合任务**　用 WritingAIPaper 先做 novelty-check，再用 ai-paper-review 评估最接近的工作对论文贡献有什么影响。
+
+在 Codex 中也可以输入 `$writing-ai-paper` 后接任务。如果任务只需一个模块，可以在请求中限定使用范围。各模块没有单独的开关，CC Switch 对整套技能统一启停和更新。
+
+## 日常更新
+
+1. 打开 [CyrusTao/WritingAIPaper](https://github.com/CyrusTao/WritingAIPaper) 的 `main` 分支，点击 `Sync fork → Update branch`。如果出现冲突，保留本目录和仓库首页的指南链接。避免选择 `Discard commits`，以免丢失 Fork 的改动。
+2. 在 CC Switch「已安装」中勾选 `writing-ai-paper`，点「更新」。也可以先点「检查更新」查看可更新项。
+
+GitHub 同步只改变远端 Fork。CC Switch 下次检查时会比较整套技能的文件内容。只改仓库首页或英文版时，中文技能通常不会提示更新。
+
+## 为什么只保留一个 SKILL.md
+
+[上游](https://github.com/hzwer/WritingAIPaper)把每个中文模块放在 [skills-CN/](../skills-CN/) 下的一个 Markdown 文件里。早期适配给每个模块单独建了 `SKILL.md`，CC Switch 因此列出许多独立项目。现在由一个[主入口](writing-ai-paper/SKILL.md)根据任务选择指南，仓库结构如下。
 
 ```text
-skills-CN/ai-paper-review.md                上游维护的中文原文
-cc-switch-cn/ai-paper-review/
-├── SKILL.md -> ../../skills-CN/ai-paper-review.md
-└── LICENSE  -> ../../LICENSE
+skills-CN/                         上游的中文模块原文
+cc-switch-cn/
+├── README.md                      本指南
+├── prepare-cc-switch.py           维护检查工具
+└── writing-ai-paper/              CC Switch 安装这个目录
+    ├── SKILL.md                   主入口与模块索引
+    ├── agents/openai.yaml         Codex 显示信息
+    ├── references -> ../../skills-CN
+    └── LICENSE -> ../../LICENSE
 ```
 
-作者修改原文后，链接仍指向同一个文件。CC Switch 读取链接指向的实际内容，比较每个技能目录的内容变化。中英文版使用相同的技能名，所以这里只生成中文入口。
+`references` 是指向整个中文目录的 Git 相对符号链接。CC Switch 解压仓库时把链接目标复制到技能目录中，安装后的每个模块都可以直接读取。作者新增中文文件也会随目录更新，无需逐个创建链接。新模块尚未写入索引时，可以直接报出文件名，或让助手列出可用模块。
 
-**不要直接编辑链接里的正文。** 在本地打开 `cc-switch-cn/ai-paper-review/SKILL.md` 并保存，可能同时改动上游原文。需要个人定制时，建议另存为不同名称的本地技能，避免下次更新覆盖修改。
+在本地 Git 克隆中，编辑 `references/` 里的文件会改动上游原文。要调整模块的选择规则，请修改 `writing-ai-paper/SKILL.md`。在 GitHub 网页上浏览原文请打开 [skills-CN/](../skills-CN/)。
 
-## 首次安装
+## 维护者检查
 
-1. 确认 [Fork 的 main 分支](https://github.com/CyrusTao/WritingAIPaper/tree/main/cc-switch-cn)已经包含本目录。只在本地提交过的改动，需要先在仓库根目录运行 `git push origin main`。
-2. 打开 CC Switch 的「Skills → ⋯ → 仓库管理」，添加 `CyrusTao/WritingAIPaper`，分支填 `main`。若你又 Fork 了一份，请换成自己的仓库名。
-3. 在「添加 Skill → 仓库」里刷新仓库，搜索 `ai-paper-review` 等技能，按需安装，再为 Claude Code 或 Codex 启用。
-4. 在「已安装」里核对来源。若同名技能之前通过 ZIP 导入，来源可能显示为「本地」。先备份个人修改，再改用本 Fork 的版本，才能跟随仓库更新。
-
-## 日常同步
-
-1. 打开 [CyrusTao/WritingAIPaper](https://github.com/CyrusTao/WritingAIPaper)，选择 `main`，点击 `Sync fork → Update branch`。若提示冲突，合并时保留本目录和首页的指南链接。不要选 `Discard commits`，否则可能丢掉 Fork 的改动。
-2. 打开 CC Switch「已安装」，点「检查更新」后选择要更新的技能。也可以勾选几个技能直接点「更新」，CC Switch 会先检查再更新。
-
-GitHub 上的同步只改变远端 Fork，电脑里的技能不会自动更新。日常更新已安装的技能用「检查更新」，查找新技能用「刷新仓库」。只有维护链接时才需要更新本地 Git 克隆。
-
-## 新增、改名或删除技能时怎样维护
-
-[prepare-cc-switch.py](prepare-cc-switch.py) 随本目录一起保存。运行时需要 Git、Python 3 和支持符号链接的文件系统。脚本只用 Python 标准库，不联网，不自动删除、覆盖、提交或推送文件。
-
-先在 GitHub 同步 Fork，再进入本地克隆的根目录。用 `git status` 确认当前分支是 `main`，如有未提交的个人改动，请先妥善保存。
+日常使用无需 Python。上游调整目录、模块改名或链接异常时，在本地克隆的 `main` 分支确认个人改动已保存，再执行以下命令。脚本使用 Git 和 Python 3 标准库，在支持符号链接的文件系统上运行。
 
 ```bash
 git status --short --branch
@@ -55,31 +66,18 @@ git pull --ff-only origin main
 python3 cc-switch-cn/prepare-cc-switch.py --check
 ```
 
-看到「缺少 0 个链接，0 个目录待核对」就可以结束。`--check` 只检查，发现问题时退出码为 1。若缺少链接，执行下面的命令补齐，再核对改动。
+- **缺少 0 个链接** 表示模块目录和许可证链接齐全。新模块未列入索引时会单独提示，可在主入口补充一行用途和相对路径。
+- **缺少链接** 时可运行 `python3 cc-switch-cn/prepare-cc-switch.py` 补齐，然后再用 `--check` 检查。脚本不会删除文件、覆盖冲突、提交或推送。
+- **模块改名或删除** 时，对照 `skills-CN/` 更新主入口中的对应条目。若检测到额外的 `SKILL.md`，先核对上游目录是否变化，避免再次出现多个入口。
 
-```bash
-python3 cc-switch-cn/prepare-cc-switch.py
-python3 cc-switch-cn/prepare-cc-switch.py --check
-git status --short --untracked-files=all -- cc-switch-cn
-```
-
-- **新增技能**会生成一对 `SKILL.md` 和 `LICENSE` 链接。重复运行时，正确的链接会保留。
-- **改名或删除**会留下待核对的旧目录。对照 [skills-CN](../skills-CN/) 核实原文件确已消失，并确认旧目录里没有个人文件，再用 `git rm -r -- cc-switch-cn/旧技能名` 移除对应目录。把“旧技能名”换成实际目录名，随后重新运行检查。
-- **提示格式变化或文件冲突**时，先检查原文件的 `name`、`description` 和链接目标。若上游改用了新的目录结构，先调整脚本再继续。
-
-检查通过且有改动时，只提交本目录。检查暂存摘要，新增的符号链接应显示为 `120000`。
+有维护改动时，检查差异并提交。Git 中的 `references` 和 `LICENSE` 应显示为 `120000`，普通文本文件无法代替符号链接。
 
 ```bash
 git add -- cc-switch-cn
-git diff --cached --summary -- cc-switch-cn
-git commit -m "Sync CC Switch entries for Chinese skills" -- cc-switch-cn
+git diff --cached --stat -- cc-switch-cn
+git ls-files -s -- cc-switch-cn/writing-ai-paper/references cc-switch-cn/writing-ai-paper/LICENSE
+git commit -m "Update WritingAIPaper module index and links" -- cc-switch-cn
 git push origin main
 ```
 
-推送完成后回到 CC Switch 刷新仓库。如果仍然找不到新技能，核对仓库名、分支和远端链接。可在本地运行 `git ls-tree HEAD cc-switch-cn/ai-paper-review/SKILL.md`，确认输出以 `120000` 开头。把相对路径粘贴到普通文本文件中无法创建 Git 符号链接。
-
-## 参考
-
-- [GitHub 官方的 Fork 同步步骤](https://docs.github.com/zh/pull-requests/how-tos/work-with-forks/syncing-a-fork)
-- [CC Switch 4.0.65 的仓库管理与技能更新说明](https://github.com/farion1231/cc-switch/blob/v4.0.65/docs/user-manual/zh/3-extensions/3.3-skills.md#技能更新)
-- CC Switch 4.0.65 的[技能发现逻辑](https://github.com/farion1231/cc-switch/blob/v4.0.65/src-tauri/src/services/skill/discovery.rs#L553-L576)和[解压时的链接处理](https://github.com/farion1231/cc-switch/blob/v4.0.65/src-tauri/src/services/skill/backup.rs#L315-L405)
+相关说明见 [GitHub 同步 Fork](https://docs.github.com/zh/pull-requests/how-tos/work-with-forks/syncing-a-fork)、[CC Switch 4.0.65 技能更新](https://github.com/farion1231/cc-switch/blob/v4.0.65/docs/user-manual/zh/3-extensions/3.3-skills.md#技能更新)、[技能发现逻辑](https://github.com/farion1231/cc-switch/blob/v4.0.65/src-tauri/src/services/skill/discovery.rs#L614-L645)和[目录链接解压逻辑](https://github.com/farion1231/cc-switch/blob/v4.0.65/src-tauri/src/services/skill/backup.rs#L315-L405)。

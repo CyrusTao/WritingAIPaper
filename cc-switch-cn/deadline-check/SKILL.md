@@ -1,1 +1,0 @@
-../../skills-CN/deadline-check.md

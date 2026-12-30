@@ -1,0 +1,3 @@
+interface:
+  display_name: "WritingAIPaper"
+  short_description: "按需调用中文研究与写作模块，支持查新、实验核查、审稿和回复"
