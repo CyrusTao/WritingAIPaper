@@ -1,0 +1,1 @@
+../../skills-CN/reduce-ai-tone.md

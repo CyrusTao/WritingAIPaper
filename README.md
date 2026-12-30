@@ -1,5 +1,7 @@
 # Writing AI Conference Papers
 
+**[本 Fork 的 CC Switch 中文技能指南](cc-switch-cn/README.md)** · 安装技能、同步上游、检查和补齐入口
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English · [简体中文](README.zh-CN.md) · [中文版 Skills](skills-CN/) · [中文指南：AI 科研 skills](AutoResearch.zh-CN.md)

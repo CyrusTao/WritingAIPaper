@@ -1,0 +1,1 @@
+../../skills-CN/rough-first-draft.md
